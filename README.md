@@ -1,0 +1,35 @@
+# backend-logistica
+
+Backend de **LogiTrans Express**: 5 microservicios independientes (PHP 8+, Slim 4, Eloquent ORM, MySQL).
+Cada uno tiene su propia carpeta, su propio `composer.json`, su propio `.env` y su propia base de datos.
+
+| Microservicio | Puerto | Base de datos | Prefijo de rutas |
+|---|---|---|---|
+| ms-auth | 8001 | db_auth | `/api/auth` |
+| ms-conductores | 8002 | db_conductores | `/api/conductores` |
+| ms-vehiculos | 8003 | db_vehiculos | `/api/vehiculos` |
+| ms-rutas | 8004 | db_rutas | `/api/rutas` |
+| ms-viajes | 8005 | db_viajes | `/api/viajes` |
+
+## Puesta en marcha
+
+1. `instalar_dependencias.bat` → ejecuta `composer install` en cada microservicio y crea su `.env`.
+2. Ajustar `DB_PASSWORD` en cada `.env` si MySQL tiene contraseña.
+3. Importar el `database/schema.sql` de cada microservicio en MySQL.
+4. `iniciar_servicios.bat` (Windows) o `./iniciar_servicios.sh` (Linux/Mac).
+5. Comprobar `http://localhost:8001/api/auth/salud` (y los puertos 8002 a 8005).
+
+## Formato de respuesta (todos los servicios)
+
+```json
+{ "success": true, "message": "texto", "data": {} }
+```
+
+## Documentación de endpoints
+
+Cada microservicio documenta sus endpoints en su propio README:
+[ms-auth](ms-auth/README.md) · [ms-conductores](ms-conductores/README.md) · [ms-vehiculos](ms-vehiculos/README.md) · [ms-rutas](ms-rutas/README.md) · [ms-viajes](ms-viajes/README.md)
+
+## Pruebas manuales
+
+`pruebas_api.http` (extensión REST Client de VS Code).

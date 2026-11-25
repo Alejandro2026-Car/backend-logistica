@@ -1,0 +1,31 @@
+### Requiere la extensión REST Client (humao.rest-client)
+
+### Salud de cada servicio
+GET http://localhost:8001/api/auth/salud
+
+###
+GET http://localhost:8002/api/conductores/salud
+
+###
+GET http://localhost:8003/api/vehiculos/salud
+
+###
+GET http://localhost:8004/api/rutas/salud
+
+###
+GET http://localhost:8005/api/viajes/salud
+
+### Login (copia el token de la respuesta)
+# @name login
+POST http://localhost:8001/api/auth/login
+Content-Type: application/json
+
+{ "usuario": "admin", "contrasena": "admin123" }
+
+### Validar sesión
+GET http://localhost:8001/api/auth/validar
+Authorization: Bearer {{login.response.body.data.token}}
+
+### Logout
+POST http://localhost:8001/api/auth/logout
+Authorization: Bearer {{login.response.body.data.token}}

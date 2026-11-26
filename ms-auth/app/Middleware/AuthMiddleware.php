@@ -2,8 +2,8 @@
 
 namespace App\Middleware;
 
-use App\Helpers\Respuesta;
 use App\Models\Usuario;
+use App\Views\JsonView;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Psr\Http\Server\MiddlewareInterface;
@@ -15,6 +15,7 @@ use Slim\Psr7\Response;
  *  1. que el token exista
  *  2. que la sesión esté activa
  *  3. que el usuario esté activo
+ * Idéntico en los 5 microservicios; cada uno lee la tabla usuarios (db_auth).
  */
 class AuthMiddleware implements MiddlewareInterface
 {
@@ -41,6 +42,6 @@ class AuthMiddleware implements MiddlewareInterface
 
     private function noAutorizado(string $mensaje): ResponseInterface
     {
-        return Respuesta::json(new Response(), false, $mensaje, null, 401);
+        return JsonView::error(new Response(), $mensaje, 401);
     }
 }

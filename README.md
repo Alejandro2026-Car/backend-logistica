@@ -11,10 +11,30 @@ Cada uno tiene su propia carpeta, su propio `composer.json`, su propio `.env` y 
 | ms-rutas | 8004 | db_rutas | `/api/rutas` |
 | ms-viajes | 8005 | db_viajes | `/api/viajes` |
 
+## Arquitectura (MVC sobre Slim)
+
+Cada microservicio sigue la misma estructura:
+
+```
+ms-xxx/
+├── public/index.php        Punto de entrada: Slim, CORS, errores en JSON
+├── app/
+│   ├── Models/             MODELO: Eloquent + reglas de negocio
+│   ├── Views/              VISTA: representación JSON (JsonView + una vista por entidad)
+│   ├── Controllers/        CONTROLADOR: petición → modelo → vista
+│   ├── Middleware/         CORS y validación de token
+│   ├── Routes/api.php      Rutas de Slim
+│   └── Config/Database.php Conexión Eloquent (propia + db_auth de solo lectura)
+└── database/schema.sql
+```
+
+La API no devuelve HTML, por eso la **Vista** es la capa que da forma al JSON. La interfaz visual
+(también en MVC) está en el repositorio `frontend-logistica`.
+
 ## Puesta en marcha
 
 1. `instalar_dependencias.bat` → ejecuta `composer install` en cada microservicio y crea su `.env`.
-2. Ajustar `DB_PASSWORD` en cada `.env` si MySQL tiene contraseña.
+2. Ajustar `DB_PASSWORD` y `AUTH_DB_PASSWORD` en cada `.env` si MySQL tiene contraseña.
 3. Importar el `database/schema.sql` de cada microservicio en MySQL.
 4. `iniciar_servicios.bat` (Windows) o `./iniciar_servicios.sh` (Linux/Mac).
 5. Comprobar `http://localhost:8001/api/auth/salud` (y los puertos 8002 a 8005).

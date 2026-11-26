@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/** MODELO  tabla usuarios (db_auth) */
 class Usuario extends Model
 {
     protected $table = 'usuarios';
@@ -18,16 +19,4 @@ class Usuario extends Model
     protected $casts = [
         'sesion_activa' => 'boolean',
     ];
-
-    /** Datos que se pueden enviar al frontend. */
-    public function datosPublicos(): array
-    {
-        return [
-            'id'      => $this->id,
-            'nombre'  => $this->nombre,
-            'correo'  => $this->correo,
-            'usuario' => $this->usuario,
-            'rol'     => $this->rol,
-        ];
-    }
 }

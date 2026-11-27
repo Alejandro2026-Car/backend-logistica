@@ -73,3 +73,42 @@ Content-Type: application/json
 
 ### Sin token (debe responder 401)
 GET http://localhost:8002/api/conductores
+
+
+### ============ VEHÍCULOS (requieren token del login) ============
+
+### Listar
+GET http://localhost:8003/api/vehiculos
+Authorization: Bearer {{login.response.body.data.token}}
+
+### Buscar por tipo y estado
+GET http://localhost:8003/api/vehiculos?tipo=camion&estado=disponible
+Authorization: Bearer {{login.response.body.data.token}}
+
+### Crear
+POST http://localhost:8003/api/vehiculos
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "placa": "def456", "tipo_vehiculo": "Camion", "capacidad_carga": 8000, "modelo": "2023", "marca": "Hino" }
+
+### Capacidad inválida (debe responder 422)
+POST http://localhost:8003/api/vehiculos
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "placa": "GHI789", "tipo_vehiculo": "Furgon", "capacidad_carga": 0, "modelo": "2020", "marca": "Kia" }
+
+### Placa duplicada (debe responder 422)
+POST http://localhost:8003/api/vehiculos
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "placa": "ABC123", "tipo_vehiculo": "Camion", "capacidad_carga": 3000, "modelo": "2019", "marca": "Ford" }
+
+### Pasar a mantenimiento
+PATCH http://localhost:8003/api/vehiculos/1/estado
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "estado": "mantenimiento" }

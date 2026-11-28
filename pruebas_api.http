@@ -112,3 +112,39 @@ Authorization: Bearer {{login.response.body.data.token}}
 Content-Type: application/json
 
 { "estado": "mantenimiento" }
+
+
+### ============ RUTAS (requieren token del login) ============
+
+### Listar
+GET http://localhost:8004/api/rutas
+Authorization: Bearer {{login.response.body.data.token}}
+
+### Buscar por ciudad (origen o destino)
+GET http://localhost:8004/api/rutas?ciudad=bogota
+Authorization: Bearer {{login.response.body.data.token}}
+
+### Crear
+POST http://localhost:8004/api/rutas
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "ciudad_origen": "Bogota", "ciudad_destino": "Cali", "distancia": 460, "tiempo_estimado": "9 horas", "observaciones": "Ruta por el eje cafetero" }
+
+### Ruta duplicada (debe responder 422)
+POST http://localhost:8004/api/rutas
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "ciudad_origen": "BOGOTÁ", "ciudad_destino": "medellin", "distancia": 420, "tiempo_estimado": "8 horas" }
+
+### Distancia 0 (debe responder 422)
+POST http://localhost:8004/api/rutas
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "ciudad_origen": "Tunja", "ciudad_destino": "Duitama", "distancia": 0, "tiempo_estimado": "1 hora" }
+
+### Eliminar la ruta 1 (debe responder 409: tiene un viaje programado)
+DELETE http://localhost:8004/api/rutas/1
+Authorization: Bearer {{login.response.body.data.token}}

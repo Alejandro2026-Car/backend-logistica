@@ -148,3 +148,65 @@ Content-Type: application/json
 ### Eliminar la ruta 1 (debe responder 409: tiene un viaje programado)
 DELETE http://localhost:8004/api/rutas/1
 Authorization: Bearer {{login.response.body.data.token}}
+
+
+### ============ PROGRAMACIÓN DE VIAJES (requieren token; ms-rutas lee db_conductores y db_vehiculos) ============
+
+### Listar viajes programados
+GET http://localhost:8004/api/rutas/programaciones
+Authorization: Bearer {{login.response.body.data.token}}
+
+### Filtrar por estado y por conductor
+GET http://localhost:8004/api/rutas/programaciones?estado=programado&conductor_id=1
+Authorization: Bearer {{login.response.body.data.token}}
+
+### Programar un viaje válido (debe responder 201)
+# @name crearProgramacion
+POST http://localhost:8004/api/rutas/programaciones
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "conductor_id": 1, "vehiculo_id": 2, "ruta_id": 2, "fecha_salida": "2026-12-02", "hora_salida": "06:00", "fecha_estimada_llegada": "2026-12-02", "observaciones": "Carga refrigerada" }
+
+### Mismo conductor y vehículo en esas fechas (debe responder 422 por cruce)
+POST http://localhost:8004/api/rutas/programaciones
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "conductor_id": 1, "vehiculo_id": 2, "ruta_id": 1, "fecha_salida": "2026-12-02", "hora_salida": "14:00", "fecha_estimada_llegada": "2026-12-03" }
+
+### Licencia que vence antes de terminar el viaje: Andrés vence el 2026-12-15 (debe responder 422)
+POST http://localhost:8004/api/rutas/programaciones
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "conductor_id": 2, "vehiculo_id": 1, "ruta_id": 1, "fecha_salida": "2026-12-20", "hora_salida": "06:00", "fecha_estimada_llegada": "2026-12-20" }
+
+### Fecha en el pasado (debe responder 422)
+POST http://localhost:8004/api/rutas/programaciones
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "conductor_id": 1, "vehiculo_id": 1, "ruta_id": 1, "fecha_salida": "2020-01-01", "hora_salida": "06:00", "fecha_estimada_llegada": "2020-01-01" }
+
+### Reprogramar el viaje recién creado (debe responder 200)
+PUT http://localhost:8004/api/rutas/programaciones/{{crearProgramacion.response.body.data.id}}
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "conductor_id": 1, "vehiculo_id": 2, "ruta_id": 2, "fecha_salida": "2026-12-04", "hora_salida": "07:30", "fecha_estimada_llegada": "2026-12-04" }
+
+### Para probar "vehículo en mantenimiento":
+###  1) pasa el vehículo 1 a mantenimiento (ms-vehiculos)
+PATCH http://localhost:8003/api/vehiculos/1/estado
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "estado": "mantenimiento" }
+
+###  2) intenta programarlo (debe responder 422) y luego devuélvelo a "disponible"
+POST http://localhost:8004/api/rutas/programaciones
+Authorization: Bearer {{login.response.body.data.token}}
+Content-Type: application/json
+
+{ "conductor_id": 1, "vehiculo_id": 1, "ruta_id": 1, "fecha_salida": "2026-12-10", "hora_salida": "06:00", "fecha_estimada_llegada": "2026-12-10" }

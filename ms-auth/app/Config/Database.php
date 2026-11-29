@@ -6,6 +6,17 @@ use Illuminate\Database\Capsule\Manager as Capsule;
 
 class Database
 {
+    /**
+     * Conexiones adicionales de SOLO LECTURA a bases de otros microservicios.
+     * Cada una existe únicamente si su variable XXX_DATABASE está definida en el .env.
+     *   prefijo del .env => nombre de la conexión en Eloquent
+     */
+    private const CONEXIONES_EXTRA = [
+        'AUTH_DB'        => 'auth',
+        'CONDUCTORES_DB' => 'conductores',
+        'VEHICULOS_DB'   => 'vehiculos',
+    ];
+
     public static function conectar(): void
     {
         $capsule = new Capsule();
@@ -13,10 +24,10 @@ class Database
         // Conexión principal: la base de datos propia de este microservicio
         $capsule->addConnection(self::configuracion('DB'));
 
-        // Conexión "auth" (solo lectura): permite validar el token contra db_auth
-        // sin llamar al otro microservicio. Solo existe si AUTH_DB_DATABASE está definido.
-        if (!empty($_ENV['AUTH_DB_DATABASE'])) {
-            $capsule->addConnection(self::configuracion('AUTH_DB'), 'auth');
+        foreach (self::CONEXIONES_EXTRA as $prefijo => $nombre) {
+            if (!empty($_ENV[$prefijo . '_DATABASE'])) {
+                $capsule->addConnection(self::configuracion($prefijo), $nombre);
+            }
         }
 
         $capsule->setAsGlobal();

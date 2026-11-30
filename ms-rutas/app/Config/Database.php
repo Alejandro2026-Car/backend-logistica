@@ -15,6 +15,7 @@ class Database
         'AUTH_DB'        => 'auth',
         'CONDUCTORES_DB' => 'conductores',
         'VEHICULOS_DB'   => 'vehiculos',
+        'RUTAS_DB'       => 'rutas',
     ];
 
     public static function conectar(): void

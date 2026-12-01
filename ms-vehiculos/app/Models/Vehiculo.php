@@ -21,6 +21,12 @@ class Vehiculo extends Model
 
     protected $fillable = self::CAMPOS;
 
+    /** Viajes programados de este vehículo (viven en db_rutas, solo lectura). */
+    public function programaciones()
+    {
+        return $this->hasMany(ProgramacionViaje::class, 'vehiculo_id');
+    }
+
     /** Búsqueda por placa, estado y tipo (parámetros de la URL). */
     public function scopeFiltrar(Builder $query, array $filtros): Builder
     {

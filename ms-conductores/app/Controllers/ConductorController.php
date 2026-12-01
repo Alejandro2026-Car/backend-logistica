@@ -110,7 +110,11 @@ class ConductorController
             return JsonView::error($response, 'No se puede eliminar un conductor que está en ruta', 409);
         }
 
-        // Pendiente (día de programación de viajes): impedir borrar conductores con viajes programados.
+        // Los viajes viven en db_rutas: si el conductor aparece en alguno, se conserva (cámbielo a inactivo)
+        if ($conductor->programaciones()->exists()) {
+            return JsonView::error($response, 'No se puede eliminar: el conductor tiene viajes asociados. Cambie su estado a inactivo', 409);
+        }
+
         $conductor->delete();
 
         return JsonView::exito($response, 'Conductor eliminado correctamente');

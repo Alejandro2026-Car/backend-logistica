@@ -109,7 +109,11 @@ class VehiculoController
             return JsonView::error($response, 'No se puede eliminar un vehículo que está en ruta', 409);
         }
 
-        // Pendiente (día de programación de viajes): impedir borrar vehículos con viajes programados.
+        // Los viajes viven en db_rutas: si el vehículo aparece en alguno, se conserva (cámbielo a inactivo)
+        if ($vehiculo->programaciones()->exists()) {
+            return JsonView::error($response, 'No se puede eliminar: el vehículo tiene viajes asociados. Cambie su estado a inactivo', 409);
+        }
+
         $vehiculo->delete();
 
         return JsonView::exito($response, 'Vehículo eliminado correctamente');

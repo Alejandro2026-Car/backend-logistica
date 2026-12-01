@@ -297,3 +297,14 @@ Content-Type: application/json
 ### Viaje que no existe (debe responder 404)
 GET http://localhost:8005/api/viajes/9999/seguimiento
 Authorization: Bearer {{login.response.body.data.token}}
+
+
+### ============ ELIMINACIÓN PROTEGIDA (409 si hay viajes asociados) ============
+
+### El conductor 1 aparece en el viaje de ejemplo (debe responder 409)
+DELETE http://localhost:8002/api/conductores/1
+Authorization: Bearer {{login.response.body.data.token}}
+
+### El vehículo 1 aparece en el viaje de ejemplo (debe responder 409)
+DELETE http://localhost:8003/api/vehiculos/1
+Authorization: Bearer {{login.response.body.data.token}}

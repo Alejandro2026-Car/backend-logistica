@@ -21,7 +21,7 @@ copy .env.example .env        # (Linux/Mac: cp .env.example .env)
 php -S localhost:8002 -t public
 ```
 
-El `.env` incluye la conexión de solo lectura a `db_auth` (`AUTH_DB_*`), usada para validar el token.
+El `.env` incluye conexiones de solo lectura a `db_auth` (`AUTH_DB_*`, valida el token) y a `db_rutas` (`RUTAS_DB_*`, para saber si un conductor tiene viajes asociados).
 
 ## Formato de respuesta
 
@@ -42,7 +42,7 @@ Todos (excepto `/salud`) requieren el header `Authorization: Bearer <token>`.
 | POST | `/api/conductores` | Crea un conductor | 201 / 422 |
 | PUT | `/api/conductores/{id}` | Edita un conductor (envía todos los campos) | 200 / 404 / 422 |
 | PATCH | `/api/conductores/{id}/estado` | Cambia el estado | 200 / 404 / 422 |
-| DELETE | `/api/conductores/{id}` | Elimina (no si está `en_ruta`) | 200 / 404 / 409 |
+| DELETE | `/api/conductores/{id}` | Elimina (no si está `en_ruta` ni si tiene viajes asociados) | 200 / 404 / 409 |
 
 ### Cuerpo de POST y PUT
 

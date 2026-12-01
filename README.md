@@ -33,6 +33,7 @@ La API no devuelve HTML, por eso la **Vista** es la capa que da forma al JSON. L
 
 ## Puesta en marcha
 
+0. `php verificar_entorno.php` revisa PHP, `vendor`, los `.env` y las conexiones a MySQL (úsalo después de instalar o ante cualquier error).
 1. `instalar_dependencias.bat` → ejecuta `composer install` en cada microservicio y crea su `.env`.
 2. Ajustar `DB_PASSWORD` y `AUTH_DB_PASSWORD` en cada `.env` si MySQL tiene contraseña.
 3. Importar el `database/schema.sql` de cada microservicio en MySQL.
@@ -46,6 +47,8 @@ La API no devuelve HTML, por eso la **Vista** es la capa que da forma al JSON. L
 ```
 
 ## Documentación de endpoints
+
+Resumen de todos los servicios en [ENDPOINTS.md](ENDPOINTS.md). Detalle por servicio:
 
 Cada microservicio documenta sus endpoints en su propio README:
 [ms-auth](ms-auth/README.md) · [ms-conductores](ms-conductores/README.md) · [ms-vehiculos](ms-vehiculos/README.md) · [ms-rutas](ms-rutas/README.md) · [ms-viajes](ms-viajes/README.md)

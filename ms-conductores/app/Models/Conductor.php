@@ -22,6 +22,12 @@ class Conductor extends Model
 
     protected $fillable = self::CAMPOS;
 
+    /** Viajes programados de este conductor (viven en db_rutas, solo lectura). */
+    public function programaciones()
+    {
+        return $this->hasMany(ProgramacionViaje::class, 'conductor_id');
+    }
+
     /** Búsqueda por documento, licencia y estado (parámetros de la URL). */
     public function scopeFiltrar(Builder $query, array $filtros): Builder
     {

@@ -24,7 +24,10 @@ class ProgramacionViaje extends Model
         'hora_salida', 'fecha_estimada_llegada', 'observaciones',
     ];
 
-    protected $fillable = [...self::CAMPOS, 'estado'];
+    protected $fillable = [
+        'conductor_id', 'vehiculo_id', 'ruta_id', 'fecha_salida',
+        'hora_salida', 'fecha_estimada_llegada', 'observaciones', 'estado',
+    ];
 
     // ---------- Relaciones (conductor y vehículo viven en otras bases, de solo lectura) ----------
     public function conductor(): BelongsTo

@@ -48,7 +48,7 @@ La API no devuelve HTML, por eso la **Vista** es la capa que da forma al JSON. L
 
 ## Documentación de endpoints
 
-Resumen de todos los servicios en [ENDPOINTS.md](ENDPOINTS.md). Detalle por servicio:
+Cómo está construido y por qué: [ARQUITECTURA.md](ARQUITECTURA.md). Resumen de todos los servicios en [ENDPOINTS.md](ENDPOINTS.md). Detalle por servicio:
 
 Cada microservicio documenta sus endpoints en su propio README:
 [ms-auth](ms-auth/README.md) · [ms-conductores](ms-conductores/README.md) · [ms-vehiculos](ms-vehiculos/README.md) · [ms-rutas](ms-rutas/README.md) · [ms-viajes](ms-viajes/README.md)

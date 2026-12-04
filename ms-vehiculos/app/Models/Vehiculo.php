@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * MODELO  tabla vehiculos (db_vehiculos)
+ * MODELO  tabla vehiculos
  * Aquí viven los datos, las búsquedas y las reglas de negocio (validaciones).
  */
 class Vehiculo extends Model
@@ -21,7 +21,7 @@ class Vehiculo extends Model
 
     protected $fillable = self::CAMPOS;
 
-    /** Viajes programados de este vehículo (viven en db_rutas, solo lectura). */
+    /** Viajes programados de este vehículo (tabla de ms-rutas, solo lectura). */
     public function programaciones()
     {
         return $this->hasMany(ProgramacionViaje::class, 'vehiculo_id');

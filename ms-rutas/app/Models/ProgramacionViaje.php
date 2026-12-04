@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * MODELO  tabla programaciones_viajes (db_rutas)
+ * MODELO  tabla programaciones_viajes
  * Contiene las reglas de negocio de la programación de viajes.
  */
 class ProgramacionViaje extends Model

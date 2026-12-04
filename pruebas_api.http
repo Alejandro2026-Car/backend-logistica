@@ -150,7 +150,7 @@ DELETE http://localhost:8004/api/rutas/1
 Authorization: Bearer {{login.response.body.data.token}}
 
 
-### ============ PROGRAMACIÓN DE VIAJES (requieren token; ms-rutas lee db_conductores y db_vehiculos) ============
+### ============ PROGRAMACIÓN DE VIAJES (requieren token) ============
 
 ### Listar viajes programados
 GET http://localhost:8004/api/rutas/programaciones

@@ -1,15 +1,17 @@
 # backend-logistica
 
 Backend de **LogiTrans Express**: 5 microservicios independientes (PHP 8+, Slim 4, Eloquent ORM, MySQL).
-Cada uno tiene su propia carpeta, su propio `composer.json`, su propio `.env` y su propia base de datos.
+Cada uno tiene su propia carpeta, su propio `composer.json` y su propio `.env`.
 
-| Microservicio | Puerto | Base de datos | Prefijo de rutas |
+| Microservicio | Puerto | Tablas propias | Prefijo de rutas |
 |---|---|---|---|
-| ms-auth | 8001 | db_auth | `/api/auth` |
-| ms-conductores | 8002 | db_conductores | `/api/conductores` |
-| ms-vehiculos | 8003 | db_vehiculos | `/api/vehiculos` |
-| ms-rutas | 8004 | db_rutas | `/api/rutas` |
-| ms-viajes | 8005 | db_viajes | `/api/viajes` |
+| ms-auth | 8001 | `usuarios` | `/api/auth` |
+| ms-conductores | 8002 | `conductores` | `/api/conductores` |
+| ms-vehiculos | 8003 | `vehiculos` | `/api/vehiculos` |
+| ms-rutas | 8004 | `rutas`, `programaciones_viajes` | `/api/rutas` |
+| ms-viajes | 8005 | `seguimientos_viajes` | `/api/viajes` |
+
+Los 5 servicios comparten **una sola base de datos, `db_logistica`**, cada uno con su propia conexión (su `.env`).
 
 El frontend está en el repositorio `frontend-logistica`.
 
@@ -35,10 +37,10 @@ Con XAMPP, las extensiones se activan en `C:\xampp\php\php.ini`: quite el `;` de
    A mano, dentro de cada `ms-xxx`: `composer install` y `copy .env.example .env` (en Linux/Mac, `cp`).
 3. **Contraseña de MySQL:** en XAMPP, `root` no tiene contraseña y no hay que cambiar nada. Si la suya tiene,
    escríbala en las líneas `*_PASSWORD` de cada `.env`.
-4. **Bases de datos:** encienda MySQL e importe los 5 scripts, de cualquiera de estas formas:
-   - `importar_bases.bat` (Windows; pide confirmación porque reemplaza los datos), o
-   - phpMyAdmin → *Importar* → elegir cada `ms-xxx/database/schema.sql`, o
-   - `mysql -u root < ms-auth/database/schema.sql` (y lo mismo con los otros 4).
+4. **Base de datos:** encienda MySQL e importe `database/schema.sql` (crea `db_logistica`, sus 6 tablas y datos de ejemplo), de cualquiera de estas formas:
+   - `importar_base_datos.bat` (Windows; pide confirmación porque reemplaza los datos), o
+   - phpMyAdmin → *Importar* → elegir `database/schema.sql`, o
+   - `mysql -u root < database/schema.sql`.
 5. **Verificar:** `php verificar_entorno.php` debe terminar con "Todo listo". Cada línea `[FALLA]` indica cómo corregirla.
 
 ## Uso diario
@@ -65,8 +67,9 @@ Cada usuario tiene **un solo token**: iniciar sesión con el mismo usuario en ot
 |---|---|
 | `Failed opening required ... vendor/autoload.php` | Falta `composer install` en ese microservicio. |
 | `The zip extension and unzip/7z commands are both missing` | Active `extension=zip` en `php.ini` y repita `composer install`. |
-| `"base_datos":"sin conexión"` (HTTP 503) | MySQL apagado, `.env` con usuario o clave incorrectos, o falta importar esa base. |
-| `Database connection [xxx] not configured` | Faltan variables en el `.env` de ese servicio. Compárelo con `.env.example` o ejecute `php verificar_entorno.php`. |
+| `"base_datos":"sin conexión"` (HTTP 503) | MySQL apagado, `.env` con usuario o clave incorrectos, o falta importar la base de datos. |
+| `Table 'db_logistica.xxx' doesn't exist` o `Unknown database` | Falta importar `database/schema.sql`. |
+| El servicio no conecta aunque MySQL está encendido | Revise `DB_DATABASE=db_logistica` y la clave en el `.env`; ejecute `php verificar_entorno.php`. |
 | `Address already in use` | Ese puerto ya está ocupado: cierre la ventana anterior de ese servicio. |
 | `401 Sesión inválida o expirada` | El token ya no es válido (otro inicio de sesión o cierre de sesión). Inicie sesión de nuevo. |
 | `php` / `composer` "no se reconoce" | Agregue sus carpetas al PATH y abra una terminal nueva. |
@@ -85,8 +88,10 @@ ms-xxx/
 │   ├── Controllers/        CONTROLADOR: petición → modelo → vista
 │   ├── Middleware/         CORS y validación de token
 │   ├── Routes/api.php      Rutas de Slim
-│   └── Config/Database.php Conexión Eloquent (propia + conexiones de solo lectura a otras bases)
-└── database/schema.sql
+│   └── Config/Database.php Conexión Eloquent (datos tomados del .env)
+└── .env, composer.json
+
+database/schema.sql         (en la raíz del backend) base db_logistica con las 6 tablas
 ```
 
 La API no devuelve HTML, por eso la **Vista** es la capa que da forma al JSON. La interfaz visual

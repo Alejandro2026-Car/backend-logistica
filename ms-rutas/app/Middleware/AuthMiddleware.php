@@ -15,7 +15,7 @@ use Slim\Psr7\Response;
  *  1. que el token exista
  *  2. que la sesión esté activa
  *  3. que el usuario esté activo
- * Idéntico en los 5 microservicios; cada uno lee la tabla usuarios (db_auth).
+ * Idéntico en los 5 microservicios; cada uno lee la tabla usuarios.
  */
 class AuthMiddleware implements MiddlewareInterface
 {

@@ -1,7 +1,7 @@
 # ms-conductores
 
 Microservicio de **conductores** de LogiTrans Express.
-PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_conductores`) · puerto **8002**.
+PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_logistica`, tablas `conductores`) · puerto **8002**.
 
 ## Arquitectura MVC
 
@@ -17,11 +17,11 @@ PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_conductores`) · puerto **8002**.
 ```bash
 composer install
 copy .env.example .env        # (Linux/Mac: cp .env.example .env)
-# importar database/schema.sql en MySQL
+# importar ../database/schema.sql en MySQL (una sola vez para todo el backend)
 php -S localhost:8002 -t public
 ```
 
-El `.env` incluye conexiones de solo lectura a `db_auth` (`AUTH_DB_*`, valida el token) y a `db_rutas` (`RUTAS_DB_*`, para saber si un conductor tiene viajes asociados).
+Para validar el token lee la tabla `usuarios` (de `ms-auth`) y, para impedir eliminar conductores con viajes, consulta `programaciones_viajes` (de `ms-rutas`), ambas en modo solo lectura.
 
 ## Formato de respuesta
 

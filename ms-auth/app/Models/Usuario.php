@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/** MODELO  tabla usuarios (db_auth) */
+/** MODELO  tabla usuarios */
 class Usuario extends Model
 {
     protected $table = 'usuarios';

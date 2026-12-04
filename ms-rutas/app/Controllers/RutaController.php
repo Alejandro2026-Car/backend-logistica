@@ -83,7 +83,7 @@ class RutaController
             return JsonView::error($response, 'Ruta no encontrada', 404);
         }
 
-        // Las programaciones viven en esta misma BD (db_rutas), así que se puede comprobar aquí
+        // Las programaciones son de este mismo servicio, así que se puede comprobar aquí
         if ($ruta->programaciones()->exists()) {
             return JsonView::error($response, 'No se puede eliminar: la ruta tiene viajes programados o en historial', 409);
         }

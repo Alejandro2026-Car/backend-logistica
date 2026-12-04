@@ -3,13 +3,15 @@
 Backend de 5 microservicios REST (PHP 8 · Slim 4 · Eloquent · MySQL). Cada uno responde JSON.
 El detalle de cada servicio (ejemplos, validaciones y arquitectura) está en su propio `README.md`.
 
-| Servicio | Puerto | Base de datos | Prefijo |
+| Servicio | Puerto | Tablas propias | Prefijo |
 |---|---|---|---|
-| ms-auth | 8001 | db_auth | `/api/auth` |
-| ms-conductores | 8002 | db_conductores | `/api/conductores` |
-| ms-vehiculos | 8003 | db_vehiculos | `/api/vehiculos` |
-| ms-rutas | 8004 | db_rutas | `/api/rutas` |
-| ms-viajes | 8005 | db_viajes | `/api/viajes` |
+| ms-auth | 8001 | `usuarios` | `/api/auth` |
+| ms-conductores | 8002 | `conductores` | `/api/conductores` |
+| ms-vehiculos | 8003 | `vehiculos` | `/api/vehiculos` |
+| ms-rutas | 8004 | `rutas`, `programaciones_viajes` | `/api/rutas` |
+| ms-viajes | 8005 | `seguimientos_viajes` | `/api/viajes` |
+
+Todos usan la misma base de datos, `db_logistica`.
 
 ## Convenciones
 
@@ -38,7 +40,7 @@ Errores de validación (`422`) agregan `"errors": { "campo": "mensaje" }`.
 | 404 | El recurso no existe |
 | 409 | Regla de negocio incumplida (estado no permitido, registro con viajes asociados…) |
 | 422 | Datos no válidos |
-| 503 | El servicio no alcanza su base de datos |
+| 503 | El servicio no alcanza la base de datos |
 
 ## ms-auth · `/api/auth`
 

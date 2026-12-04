@@ -5,7 +5,7 @@
  * Uso (dentro de la carpeta backend-logistica):   php verificar_entorno.php
  *
  * Comprueba: version de PHP, extensiones, carpeta vendor, archivo .env, que no falten
- * variables respecto a .env.example y que MySQL responda con cada base de datos configurada.
+ * variables respecto a .env.example, que MySQL responda y que existan las 6 tablas.
  */
 
 declare(strict_types=1);
@@ -54,14 +54,9 @@ function leerEnv(string $ruta): array
     return $vars;
 }
 
-// Conexiones que necesita cada microservicio (prefijo de las variables del .env)
-$servicios = [
-    'ms-auth'        => ['DB'],
-    'ms-conductores' => ['DB', 'AUTH_DB', 'RUTAS_DB'],
-    'ms-vehiculos'   => ['DB', 'AUTH_DB', 'RUTAS_DB'],
-    'ms-rutas'       => ['DB', 'AUTH_DB', 'CONDUCTORES_DB', 'VEHICULOS_DB'],
-    'ms-viajes'      => ['DB', 'AUTH_DB', 'RUTAS_DB', 'CONDUCTORES_DB', 'VEHICULOS_DB'],
-];
+$servicios = ['ms-auth', 'ms-conductores', 'ms-vehiculos', 'ms-rutas', 'ms-viajes'];
+$tablas = ['usuarios', 'conductores', 'vehiculos', 'rutas', 'programaciones_viajes', 'seguimientos_viajes'];
+$basesUsadas = [];
 
 echo "\n=== PHP ===\n";
 linea(version_compare(PHP_VERSION, '8.0.0', '>='), 'PHP ' . PHP_VERSION . ' (se requiere 8.0 o superior)');
@@ -74,7 +69,7 @@ foreach (['pdo_mysql', 'mbstring', 'openssl', 'json'] as $extension) {
     );
 }
 
-foreach ($servicios as $servicio => $conexiones) {
+foreach ($servicios as $servicio) {
     echo "\n=== $servicio ===\n";
     $carpeta = __DIR__ . DIRECTORY_SEPARATOR . $servicio;
 
@@ -108,37 +103,51 @@ foreach ($servicios as $servicio => $conexiones) {
         );
     }
 
-    foreach ($conexiones as $prefijo) {
-        $base = $env[$prefijo . '_DATABASE'] ?? '';
+    $base = $env['DB_DATABASE'] ?? '';
 
-        if ($base === '') {
-            linea(false, "Conexion $prefijo", "Falta {$prefijo}_DATABASE en el .env");
-            continue;
-        }
+    if ($base === '') {
+        linea(false, 'Base de datos', 'Falta DB_DATABASE en el .env (debe ser db_logistica)');
+        continue;
+    }
+    $basesUsadas[$base] = true;
 
-        try {
-            new PDO(
-                sprintf(
-                    'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
-                    $env[$prefijo . '_HOST'] ?? '127.0.0.1',
-                    $env[$prefijo . '_PORT'] ?? '3306',
-                    $base
-                ),
-                $env[$prefijo . '_USERNAME'] ?? 'root',
-                $env[$prefijo . '_PASSWORD'] ?? '',
-                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 3]
-            );
-            linea(true, "Base de datos $base conecta ($prefijo)");
-        } catch (PDOException $e) {
-            linea(
-                false,
-                "Base de datos $base no conecta ($prefijo)",
-                'Revise que MySQL este encendido, el usuario y la clave del .env y que importo el schema.sql. Detalle: '
-                    . strtok($e->getMessage(), "\n")
-            );
-        }
+    try {
+        $pdo = new PDO(
+            sprintf(
+                'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
+                $env['DB_HOST'] ?? '127.0.0.1',
+                $env['DB_PORT'] ?? '3306',
+                $base
+            ),
+            $env['DB_USERNAME'] ?? 'root',
+            $env['DB_PASSWORD'] ?? '',
+            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 3]
+        );
+        linea(true, "Base de datos $base conecta");
+
+        $existentes = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
+        $faltanTablas = array_diff($tablas, $existentes);
+        linea(
+            count($faltanTablas) === 0,
+            'Las 6 tablas existen',
+            'Faltan: ' . implode(', ', $faltanTablas) . '. Importe database/schema.sql (importar_base_datos.bat o phpMyAdmin)'
+        );
+    } catch (PDOException $e) {
+        linea(
+            false,
+            "Base de datos $base no conecta",
+            'Revise que MySQL este encendido, el usuario y la clave del .env y que importo database/schema.sql. Detalle: '
+                . strtok($e->getMessage(), "\n")
+        );
     }
 }
+
+echo "\n=== Coherencia ===\n";
+linea(
+    count($basesUsadas) <= 1,
+    'Los 5 servicios usan la misma base de datos',
+    'Hay varias en los .env (' . implode(', ', array_keys($basesUsadas)) . '). Todas deben ser db_logistica'
+);
 
 echo "\n----------------------------------------\n";
 echo "Resultado: $ok correctos, $fallos con problemas\n";

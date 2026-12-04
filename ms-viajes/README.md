@@ -1,14 +1,14 @@
 # ms-viajes
 
 Microservicio de **viajes y seguimiento** de LogiTrans Express.
-PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_viajes`) · puerto **8005**.
+PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_logistica`, tablas `seguimientos_viajes`) · puerto **8005**.
 
 ## Arquitectura MVC
 
 | Capa | Archivo | Responsabilidad |
 |---|---|---|
 | Modelo | `app/Models/ProgramacionViaje.php` | Reglas de estados del viaje (transiciones permitidas) |
-| Modelo | `app/Models/Seguimiento.php` | Historial (`db_viajes`) y validación de novedades |
+| Modelo | `app/Models/Seguimiento.php` | Historial (`seguimientos_viajes`) y validación de novedades |
 | Modelo | `Conductor.php`, `Vehiculo.php`, `Ruta.php` | Acceso a las bases de otros servicios |
 | Vista | `app/Views/ViajeView.php`, `SeguimientoView.php`, `JsonView.php` | Formato JSON de salida |
 | Controlador | `app/Controllers/ViajeController.php` | Valida con el modelo, aplica el cambio y responde con la vista |
@@ -20,18 +20,18 @@ PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_viajes`) · puerto **8005**.
 ```bash
 composer install
 copy .env.example .env        # (Linux/Mac: cp .env.example .env)
-# importar database/schema.sql en MySQL
+# importar ../database/schema.sql en MySQL (una sola vez para todo el backend)
 php -S localhost:8005 -t public
 ```
 
-El `.env` necesita las conexiones a `db_auth` (token), `db_rutas` (programaciones), `db_conductores` y `db_vehiculos`.
+Usa la misma base `db_logistica` que los demás servicios.
 `SINCRONIZAR_RECURSOS=false` desactiva la escritura de estados en conductores y vehículos.
 
 ## Cómo se relaciona con los otros servicios
 
-- Un **viaje** es una programación de `db_rutas.programaciones_viajes`; `ms-viajes` la lee para comprobar que existe (404 si no).
-- El **historial** (estados y novedades) se guarda en su propia base, `db_viajes.seguimientos_viajes`.
-- Al cambiar el estado de un viaje, `ms-viajes` actualiza también el estado de la programación para que ambos servicios coincidan.
+- Un **viaje** es una programación (tabla `programaciones_viajes`, de `ms-rutas`); `ms-viajes` la lee para comprobar que existe (404 si no).
+- El **historial** (estados y novedades) se guarda en su propia tabla, `seguimientos_viajes`.
+- Al cambiar el estado de un viaje, `ms-viajes` actualiza también el estado de la programación para que ambos servicios coincidan. Todo el cambio (programación, historial, conductor y vehículo) se hace en **una sola transacción**.
 - Al **iniciar** un viaje, conductor y vehículo pasan a `en_ruta`; al **finalizar o cancelar** un viaje en curso vuelven a `disponible`.
 
 ## Formato de respuesta

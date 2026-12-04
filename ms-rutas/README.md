@@ -1,7 +1,7 @@
 # ms-rutas
 
 Microservicio de **rutas y programación de viajes** de LogiTrans Express.
-PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_rutas`) · puerto **8004**.
+PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_logistica`, tablas `rutas`, `programaciones_viajes`) · puerto **8004**.
 
 ## Arquitectura MVC
 
@@ -17,11 +17,11 @@ PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_rutas`) · puerto **8004**.
 ```bash
 composer install
 copy .env.example .env        # (Linux/Mac: cp .env.example .env)
-# importar database/schema.sql en MySQL
+# importar ../database/schema.sql en MySQL (una sola vez para todo el backend)
 php -S localhost:8004 -t public
 ```
 
-El `.env` incluye conexiones de **solo lectura** a otras bases: `db_auth` (`AUTH_DB_*`, valida el token), `db_conductores` (`CONDUCTORES_DB_*`) y `db_vehiculos` (`VEHICULOS_DB_*`), estas dos para validar conductor y vehículo al programar viajes.
+Para validar el token lee la tabla `usuarios` (de `ms-auth`); para programar viajes consulta `conductores` y `vehiculos` (de sus servicios). Todas en modo solo lectura.
 
 ## Formato de respuesta
 

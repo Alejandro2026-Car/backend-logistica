@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * MODELO  tabla conductores (db_conductores)
+ * MODELO  tabla conductores
  * Aquí viven los datos, las búsquedas y las reglas de negocio (validaciones).
  */
 class Conductor extends Model
@@ -22,7 +22,7 @@ class Conductor extends Model
 
     protected $fillable = self::CAMPOS;
 
-    /** Viajes programados de este conductor (viven en db_rutas, solo lectura). */
+    /** Viajes programados de este conductor (tabla de ms-rutas, solo lectura). */
     public function programaciones()
     {
         return $this->hasMany(ProgramacionViaje::class, 'conductor_id');

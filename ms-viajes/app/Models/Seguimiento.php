@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * MODELO  tabla seguimientos_viajes (db_viajes)
+ * MODELO  tabla seguimientos_viajes
  * Cada fila es un evento del historial de un viaje: un estado y, opcionalmente, una novedad.
  */
 class Seguimiento extends Model

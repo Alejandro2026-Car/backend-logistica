@@ -8,13 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * MODELO  Un "viaje" es una programación (db_rutas.programaciones_viajes) vista desde el seguimiento.
+ * MODELO  Un "viaje" es una programación (tabla programaciones_viajes de ms-rutas) vista desde el seguimiento.
  * Aquí viven las reglas de los estados del viaje.
  */
 class ProgramacionViaje extends Model
 {
-    protected $connection = 'rutas';
-
     protected $table = 'programaciones_viajes';
 
     public const ESTADOS = ['programado', 'en_transito', 'retrasado', 'finalizado', 'cancelado'];
@@ -50,7 +48,7 @@ class ProgramacionViaje extends Model
         return $this->belongsTo(Ruta::class, 'ruta_id');
     }
 
-    /** El historial vive en la base propia de ms-viajes (db_viajes). */
+    /** El historial es de ms-viajes (tabla seguimientos_viajes). */
     public function seguimientos(): HasMany
     {
         return $this->hasMany(Seguimiento::class, 'programacion_viaje_id');

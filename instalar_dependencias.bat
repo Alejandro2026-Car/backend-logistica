@@ -10,7 +10,7 @@ for %%S in (ms-auth ms-conductores ms-vehiculos ms-rutas ms-viajes) do (
 
 echo.
 echo ===== Verificando el entorno =====
-echo (Si MySQL esta apagado o aun no importo las bases, las lineas de base de datos fallaran: es normal.)
+echo (Si MySQL esta apagado o aun no importo la base de datos, esas lineas fallaran: es normal.)
 php verificar_entorno.php
 
 echo Listo.

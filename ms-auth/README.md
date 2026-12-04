@@ -1,14 +1,14 @@
 # ms-auth
 
 Microservicio de autenticación de **LogiTrans Express**.
-PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_auth`) · puerto **8001**.
+PHP 8+ · Slim 4 · Eloquent ORM · MySQL (`db_logistica`, tabla `usuarios`) · puerto **8001**.
 
 ## Puesta en marcha
 
 ```bash
 composer install
 copy .env.example .env        # (Linux/Mac: cp .env.example .env)
-# importar database/schema.sql en MySQL
+# importar ../database/schema.sql en MySQL (una sola vez para todo el backend)
 php -S localhost:8001 -t public
 ```
 

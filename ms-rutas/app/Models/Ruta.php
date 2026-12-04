@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * MODELO  tabla rutas (db_rutas)
+ * MODELO  tabla rutas
  * Aquí viven los datos, las búsquedas y las reglas de negocio (validaciones).
  */
 class Ruta extends Model

@@ -105,6 +105,7 @@ Formato de respuesta de todos los servicios:
 
 ## Documentación
 
+- [CUMPLIMIENTO.md](CUMPLIMIENTO.md): para cada requisito del enunciado, dónde está implementado.
 - [ARQUITECTURA.md](ARQUITECTURA.md): cómo está construido y por qué (token, lectura entre bases, estados de un viaje, limitaciones).
 - [ENDPOINTS.md](ENDPOINTS.md): resumen de los endpoints de los 5 servicios.
 - Detalle por servicio:
